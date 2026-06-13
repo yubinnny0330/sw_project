@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood Curator - 오늘의 감성 큐레이션</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo" id="logo-btn">
+        <span>✨</span>Mood Curator
+      </a>
+      <nav>
+        <button id="nav-home" class="active">오늘의 큐레이션</button>
+        <button id="nav-history">감정 기록 달력</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Application Wrapper -->
+  <main>
+    
+    <!-- 1. Input View (오늘의 일기 및 기분 입력) -->
+    <section id="section-input" class="glass-card app-section active">
+      <h1 class="section-title">오늘 하루는 어땠나요?</h1>
+      <p class="section-desc">현재의 기분을 선택하고 오늘 있었던 일을 들려주세요. 감성을 분석해 맞춤 콘텐츠를 드립니다.</p>
+      
+      <!-- Mood Selection Board -->
+      <div class="mood-selector-container">
+        <label class="sub-label">오늘의 기분 이모지</label>
+        <div class="mood-grid" id="mood-grid">
+          <button type="button" class="mood-btn" data-mood="happy">
+            <span class="emoji">😃</span>
+            <span class="label">행복함</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="calm">
+            <span class="emoji">😌</span>
+            <span class="label">평온함</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="fluttery">
+            <span class="emoji">🥰</span>
+            <span class="label">설렘</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="tired">
+            <span class="emoji">🥲</span>
+            <span class="label">지침</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="sad">
+            <span class="emoji">😭</span>
+            <span class="label">우울함</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="angry">
+            <span class="emoji">😡</span>
+            <span class="label">화남/스트레스</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Journal Free Text Input -->
+      <div class="diary-input-container">
+        <label for="diary-text" class="sub-label">오늘의 일기 (자유롭게 서술)</label>
+        <div class="textarea-wrapper">
+          <textarea id="diary-text" class="diary-textarea" placeholder="오늘 어떤 일이 있었나요? 느껴지는 감정이나 생각들을 편하게 적어보세요..." maxlength="500"></textarea>
+          <span class="char-counter" id="char-counter">0 / 500</span>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="button" class="btn-submit" id="btn-analyze">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        오늘의 감정 분석하기
+      </button>
+    </section>
+
+    <!-- 2. Loading View (감정 분석 중 애니메이션) -->
+    <section id="section-loading" class="glass-card app-section">
+      <div class="analyzer-container">
+        <div class="pulsing-aura" id="loading-aura">
+          <span id="loading-emoji">✨</span>
+        </div>
+        <h2 class="loading-text">마음의 결을 분석하는 중...</h2>
+        <p class="loading-sub" id="loading-sub-text">오늘 적어주신 문장에서 조용히 감정을 읽어내고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 3. Result View (분석 리포트 및 맞춤 큐레이션) -->
+    <section id="section-result" class="glass-card app-section">
+      <div class="result-container">
+        
+        <!-- Emotion Report -->
+        <div class="report-card">
+          <div class="report-emoji" id="result-emoji">😃</div>
+          <div class="report-details">
+            <div class="report-label">Sentiment Analysis Report</div>
+            <h2 class="report-title" id="result-title">행복함의 파도</h2>
+            <p class="report-desc" id="result-desc">오늘 당신의 마음은 따뜻한 햇살 같군요. 이 기쁨을 나눌 수 있는 글과 활기찬 음악을 드립니다.</p>
+          </div>
+        </div>
+
+        <!-- Curated Content Grid -->
+        <div class="curation-grid">
+          
+          <!-- Curated Quote Card -->
+          <div class="quote-card">
+            <div class="quote-icon">“</div>
+            <p class="quote-text" id="curated-quote-text">자세히 보아야 예쁘다. 오래 보아야 사랑스럽다. 너도 그렇다.</p>
+            <div class="quote-meta" id="curated-quote-meta">나태주, <풀꽃></div>
+            <div class="quote-actions">
+              <button class="action-icon-btn" id="btn-copy-quote" title="글귀 복사">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Curated Music Card (Clickable YouTube Link - With Thumbnail) -->
+          <a href="#" target="_blank" class="music-card" id="music-card-link" style="text-decoration: none; color: inherit; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2.2rem 2.5rem; background: rgba(0, 0, 0, 0.25); border-radius: 20px; border: 1px solid var(--border-glass);">
+            <div class="music-details" style="flex: 1; display: flex; flex-direction: column; gap: 0.4rem;">
+              <div class="music-label" style="font-size: 0.85rem; color: var(--theme-color-1); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">Today's Curated Song</div>
+              <div class="music-title" id="music-title" style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; color: var(--text-primary); line-height: 1.3;">Loading Track...</div>
+              <div class="music-artist" id="music-artist" style="font-size: 1.2rem; color: var(--text-secondary); font-weight: 500;">Artist</div>
+            </div>
+            <div class="youtube-thumbnail-container">
+              <img id="music-cover" class="youtube-thumbnail" src="" alt="YouTube Thumbnail">
+              <div class="play-overlay">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+              <div class="expand-overlay">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Result Control Action Buttons -->
+        <div class="result-actions">
+          <button class="btn-secondary" id="btn-back-input">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"/>
+              <polyline points="12 19 5 12 12 5"/>
+            </svg>
+            일기 다시 작성하기
+          </button>
+          <button class="btn-submit btn-save-record" id="btn-save-record">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            오늘의 큐레이션 저장하기
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. History View (일기 및 큐레이션 달력 목록) -->
+    <section id="section-history" class="app-section">
+      <div class="history-layout">
+        
+        <!-- Calendar Section -->
+        <div class="glass-card calendar-card">
+          <div class="calendar-header">
+            <h2 class="current-month-year" id="calendar-title">2026년 6월</h2>
+            <div style="display:flex; gap:0.5rem;">
+              <button class="calendar-nav-btn" id="btn-prev-month" title="이전 달">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <button class="calendar-nav-btn" id="btn-next-month" title="다음 달">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="weekdays-grid">
+            <div class="weekday">일</div>
+            <div class="weekday">월</div>
+            <div class="weekday">화</div>
+            <div class="weekday">수</div>
+            <div class="weekday">목</div>
+            <div class="weekday">금</div>
+            <div class="weekday">토</div>
+          </div>
+          
+          <div class="days-grid" id="calendar-days">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- History Dashboard / Stats Section -->
+        <div class="stats-card">
+          
+          <!-- Total logs -->
+          <div class="glass-card stat-box">
+            <div class="stat-title">기록된 감정 일기</div>
+            <div class="stat-value" id="stat-total-count">0</div>
+            <div class="stat-desc">지금까지 마주한 당신의 소중한 감정의 일수</div>
+          </div>
+
+          <!-- Frequent emotion -->
+          <div class="glass-card stat-box">
+            <div class="stat-title">가장 자주 느낀 감정</div>
+            <div class="stat-value" id="stat-frequent-mood">—</div>
+            <div class="stat-desc" id="stat-frequent-desc">마음을 차분히 되돌아볼 수 있습니다.</div>
+          </div>
+
+          <!-- Emotion distribution graph -->
+          <div class="glass-card stat-box">
+            <div class="stat-title">감정 점유 분포</div>
+            <div class="mood-dist-list" id="stat-mood-distribution">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HTML5 Audio Object (hidden) -->
+  <audio id="app-audio" preload="auto"></audio>
+
+  <!-- Modal Dialog: Past Record Details -->
+  <div class="modal-overlay" id="record-modal">
+    <div class="glass-card modal-content">
+      <div class="modal-header">
+        <div class="modal-date" id="modal-date-title">2026년 6월 6일</div>
+        <button class="modal-close-btn" id="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <!-- Mood Tag -->
+        <div class="modal-mood-tag" id="modal-mood-tag">
+          <span id="modal-mood-emoji">😌</span>
+          <span id="modal-mood-label">평온함</span>
+        </div>
+
+        <!-- Diary Content -->
+        <div class="modal-section-title">작성한 일기</div>
+        <p class="modal-diary-quote" id="modal-diary-content">오늘도 특별히 모난 일 없이 무난하고 잔잔한 하루였다. 하늘이 맑았고 바람이 시원했다.</p>
+
+        <!-- Curated Quote -->
+        <div class="modal-curated-section">
+          <div class="modal-section-title">추천받은 감성 글귀</div>
+          <p class="modal-quote-box" id="modal-curated-quote">"숨을 들이쉬며 몸을 평화롭게 하고, 숨을 내쉬며 미소 짓는다."</p>
+          <div class="modal-quote-author" id="modal-curated-author">틱낫한, &lt;평화는 걸음걸음마다&gt;</div>
+        </div>
+
+        <!-- Curated Music -->
+        <div class="modal-curated-section">
+          <div class="modal-section-title">추천받은 힐링 사운드</div>
+          <a href="#" target="_blank" class="modal-music-box" id="modal-music-link" style="text-decoration: none; color: inherit; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem; background: rgba(0,0,0,0.15); border: 1px solid var(--border-glass); border-radius: 14px;">
+            <div class="modal-music-text" style="flex: 1; display: flex; flex-direction: column; gap: 0.2rem;">
+              <div class="modal-music-title" id="modal-music-title" style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; color: var(--text-primary);">Peaceful Zen (Flute & Piano)</div>
+              <div class="modal-music-artist" id="modal-music-artist" style="font-size: 1.05rem; color: var(--text-secondary); font-weight: 500;">SoundHelix Artist 11</div>
+            </div>
+            <div class="modal-youtube-thumbnail-container">
+              <img id="modal-music-cover" class="youtube-thumbnail" src="" alt="YouTube Thumbnail">
+              <div class="play-overlay">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+              <div class="expand-overlay">
+                <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Action: Delete Record -->
+        <button class="modal-btn-delete" id="btn-delete-record">이 기록 삭제하기</button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Message -->
+  <div class="toast" id="toast-message">
+    <span class="toast-icon">✨</span>
+    <span id="toast-text">글귀가 클립보드에 복사되었습니다.</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Mood Curator. Crafted for your emotional peace.</p>
+  </footer>
+
+  <!-- App Javascript Code -->
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
